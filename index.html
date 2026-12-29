@@ -321,7 +321,193 @@ Cognito, Authentication and User Management.</p>
 
 </details>
 </div>
+<!-- AWS Dynamic Articles -->
+<div id="aws-articles"
+     style="grid-column:1/-1; width:100%;">
 
+    <h2 style="color:#174a80;">
+        Latest AWS Articles
+    </h2>
+
+    <div id="aws-article-list">
+        Loading articles...
+    </div>
+
+</div>
+
+<style>
+#aws-article-list {
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fit,minmax(min(100%,300px),1fr)
+    );
+    gap:25px;
+    margin-top:25px;
+}
+
+.aws-article-card {
+    background:white;
+    padding:30px;
+    border-radius:16px;
+    border-top:5px solid #ffad32;
+    box-shadow:0 8px 25px #0001;
+    text-align:left;
+    transition:transform .3s;
+    overflow-wrap:anywhere;
+}
+
+.aws-article-card:hover {
+    transform:translateY(-5px);
+}
+
+.aws-article-card h3 {
+    color:#174a80;
+    font-size:24px;
+}
+
+.aws-article-meta {
+    color:#596579;
+    font-size:14px;
+}
+
+.aws-article-tag {
+    display:inline-block;
+    background:#e8f2ff;
+    color:#174a80;
+    padding:6px 12px;
+    margin:4px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+.aws-read-button {
+    background:#ffad32;
+    color:#102342;
+    padding:12px 22px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+    font-size:16px;
+}
+
+.aws-read-button:hover {
+    background:#ffc565;
+}
+
+.aws-article-content {
+    white-space:pre-wrap;
+    line-height:1.9;
+    margin-top:20px;
+    color:#172b45;
+    border-top:1px solid #ddd;
+    padding-top:20px;
+}
+</style>
+
+<script>
+async function loadAWSArticles() {
+
+    const apiURL =
+        "https://160llhobqg.execute-api.us-east-2.amazonaws.com/articles";
+
+    const container =
+        document.getElementById("aws-article-list");
+
+    try {
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const articles = await response.json();
+
+        container.replaceChildren();
+
+        if (articles.length === 0) {
+            container.textContent =
+                "New articles coming soon.";
+            return;
+        }
+
+        articles.forEach(article => {
+
+            const card = document.createElement("div");
+            card.className = "aws-article-card";
+
+            const category = document.createElement("strong");
+            category.textContent =
+                "☁️ " + article.Category;
+
+            const title = document.createElement("h3");
+            title.textContent = article.Title;
+
+            const meta = document.createElement("p");
+            meta.className = "aws-article-meta";
+            meta.textContent =
+                "By " + article.Author +
+                " | " + article.CreatedDate;
+
+            const summary = document.createElement("p");
+            summary.textContent = article.Summary;
+
+            const tags = document.createElement("div");
+
+            (article.Tags || []).forEach(tag => {
+                const badge = document.createElement("span");
+                badge.className = "aws-article-tag";
+                badge.textContent = tag;
+                tags.appendChild(badge);
+            });
+
+            const button = document.createElement("button");
+            button.className = "aws-read-button";
+            button.textContent = "Read More →";
+            button.setAttribute("aria-expanded", "false");
+
+            const content = document.createElement("div");
+            content.className = "aws-article-content";
+            content.textContent = article.Content;
+            content.hidden = true;
+
+            button.onclick = function() {
+                content.hidden = !content.hidden;
+
+                button.textContent = content.hidden
+                    ? "Read More →"
+                    : "Show Less ↑";
+
+                button.setAttribute(
+                    "aria-expanded",
+                    String(!content.hidden)
+                );
+            };
+
+            card.append(
+                category,
+                title,
+                meta,
+                summary,
+                tags,
+                button,
+                content
+            );
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        container.textContent =
+            "Unable to load articles. Please try again later.";
+
+        console.error(error);
+    }
+}
+
+loadAWSArticles();
+</script>
 </div>
 </section>
 <section id="contact">
