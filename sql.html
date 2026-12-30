@@ -1,0 +1,52 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>SQL Basics | Teddy-Tech-Tutorials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4fa;color:#152e49;font:16px/1.55 system-ui}main,header{max-width:1100px;margin:auto;padding:22px}nav,section{background:#10233e;color:white}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:inherit;text-decoration:none}b,small{color:#ffbf53}small{letter-spacing:2px;font-weight:bold}section{background:linear-gradient(110deg,#12325a,#155e94);border-bottom:4px solid #ffad32}section header{padding-block:34px}h1{font-size:clamp(32px,5vw,49px);margin:4px 0;letter-spacing:-1.5px}p{margin:6px 0 16px}h2,h3{margin:0 0 10px;line-height:1.3}button{cursor:pointer;background:#e7eef8;color:#14375b;border:0;border-radius:8px;padding:11px 15px;font:bold 15px system-ui}button:hover{box-shadow:inset 0 0 0 2px #2689c9}button[aria-current=true]{background:#174a80;color:white}.gold{background:#ffb640;color:#122238}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin-top:20px}article,aside{background:white;padding:24px;border-radius:15px;box-shadow:0 5px 22px #1234560b;min-width:0}textarea{width:100%;background:#10233e;color:#bdeaff;border:none;border-radius:9px;padding:16px;font:16px/1.7 monospace;resize:vertical;margin:8px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid #dae5ef}th{background:#edf4fc;color:#174a80}.scroll{overflow:auto;margin:12px 0 18px}.task{background:#fff6e3;border-left:4px solid #ffad32;padding:12px;margin:16px 0}#msg{font-weight:bold;margin-top:18px;color:#086454}#quiz button{display:block;margin:10px 0;width:100%;text-align:left}summary{cursor:pointer;color:#175587}footer{text-align:center;padding:25px}progress{accent-color:#ffb640;width:160px;display:block}code{font-size:15px} @media(max-width:780px){.grid{grid-template-columns:1fr}main,header,article,aside{padding:16px}#tabs button{flex:auto}}
+</style>
+<nav><header><a href="./"><b>TT</b> &nbsp; Teddy-Tech-Tutorials</a><a href="./">← Home</a></header></nav>
+<section><header><div><small>DATA ENGINEERING / BEGINNER</small><h1>SQL Basics</h1>Explore a class roster with Teddy Tadesse</div><div><span id=count></span><progress aria-label="Exercises completed" max=5 id=bar></progress></div></header></section>
+<main><div id=tabs class=row></div><div class=grid><article id=lesson>
+<h2 id=title></h2><p id=desc></p><strong>Example</strong><pre style="white-space:pre-wrap"><code id=example></code></pre>
+<div class=task id=task></div><label for=q><strong>Your query</strong></label>
+<textarea id=q rows=4 spellcheck=false></textarea>
+<div class=row><button class=gold id=run>▶ Run query</button><button id=reset>Reset</button><button id=answer>Show solution</button></div>
+<div id=msg role=status></div><div class=scroll id=result></div><div class=row><button id=next>Next lesson →</button></div>
+</article>
+<article id=quiz hidden></article>
+<aside><h3>Table · students</h3>Six fictional students and their scores
+<div class=scroll id=data></div>
+<details><summary>What can I run?</summary><p>This offline simulator supports SELECT with column names, *, or COUNT(*), FROM students, one WHERE comparison (=, !=, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=), and ORDER BY one column with ASC or DESC. Use single quotes for text and numbers for scores. Sorting uses the original row order to break ties here. Real SQL databases may break ties differently.</p></details>
+<hr style="border:1px solid #edf3fa;margin:22px 0">
+<h3>Quick quiz</h3><p>Test what you learned with five questions. Each answer includes an explanation.</p><button id=start>Start quiz →</button></aside></div>
+<footer>Practice data stays in this tab. Refreshing starts a new session.</footer></main>
+<script>
+const $=id=>document.getElementById(id),cols=['name','course','score'],rows=[['Maya','SQL',92],['Abel','AWS',76],['Sara','Azure',85],['Noah','SQL',80],['Liya','AI',96],['Eli','AWS',88]];
+const lessons=[
+['SELECT','Choose columns','SELECT names the columns to display. FROM tells SQL which table to read. The star means every column.','SELECT * FROM students;','Show only name and course, in that order.','SELECT name, course FROM students;'],
+['WHERE','Filter by text','WHERE keeps rows that match a condition. Put text values inside single quotes.',"SELECT * FROM students WHERE course = 'AWS';",'Show all columns for students taking SQL.',"SELECT * FROM students WHERE course = 'SQL';"],
+['Scores','Compare numbers','Use > for greater than. Add = to include the boundary value. Numbers need no quotes.','SELECT name, score FROM students WHERE score > 90;','Show name and score for everyone who scored at least 80. Include Noah.','SELECT name, score FROM students WHERE score >= 80;'],
+['ORDER BY','Rank the scores','ORDER BY sorts rows. ASC goes from lowest to highest. DESC reverses that order.','SELECT name, score FROM students ORDER BY score ASC;','Show name and score from highest to lowest.','SELECT name, score FROM students ORDER BY score DESC;'],
+['COUNT','Count matching rows','COUNT(*) returns one number. A WHERE condition filters the rows before SQL counts them.','SELECT COUNT(*) FROM students;','Count everyone with a score of 85 or higher.','SELECT COUNT(*) FROM students WHERE score >= 85;']];
+function table(id,heads,list){let t=document.createElement('table');for(let [i,r] of [heads,...list].entries()){let tr=t.insertRow();for(let v of r){let cell=document.createElement(i?'td':'th');cell.textContent=v;tr.append(cell)}}$(id).replaceChildren(t)}
+table('data',cols,rows);
+function query(s){
+let m=s.trim().match(/^select\s+(\*|count\s*\(\s*\*\s*\)|\w+(?:\s*,\s*\w+)*)\s+from\s+students(?:\s+where\s+(\w+)\s*(>=|<=|<>|!=|=|>|<)\s*('[^']*'|-?\d+(?:\.\d+)?))?(?:\s+order\s+by\s+(\w+)(?:\s+(asc|desc))?)?\s*;?$/i);
+if(!m)throw Error("Try SELECT name FROM students; Check spelling, commas and single quotes.");
+let [,fields,key,op,value,sort,dir]=m, a=rows.slice();
+function col(c){let j=cols.indexOf(c.toLowerCase());if(j<0)throw Error('Unknown column. Use name, course or score.');return j}
+if(key){let j=col(key),v=value.startsWith("'")?value.slice(1,-1):Number(value);if(typeof v!==typeof rows[0][j])throw Error('Use single quotes for text and unquoted numbers for score.');a=a.filter(r=>{let x=r[j];return {'=':x===v,'!=':x!==v,'<>':x!==v,'>':x>v,'<':x<v,'>=':x>=v,'<=':x<=v}[op]})}
+if(/^count\s*\(/i.test(fields)){if(sort)throw Error('Remove ORDER BY when counting.');return [['COUNT(*)'],[[a.length]]]}
+if(sort){let j=col(sort);a.sort((x,y)=>(x[j]>y[j]?1:x[j]<y[j]?-1:0)*(/^desc$/i.test(dir)?-1:1))}
+let h=fields==='*'?cols:fields.toLowerCase().split(/\s*,\s*/),indices=h.map(col);return [h,a.map(r=>indices.map(j=>r[j]))]}
+let current=0,done=new Set();
+function progress(){ $('count').textContent=done.size+' of 5 exercises solved';$('bar').value=done.size }
+function show(i){current=i;let l=lessons[i];$('quiz').hidden=true;$('lesson').hidden=false;[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-current',i===j));['title','desc','example','task'].forEach((k,j)=>$(k).textContent=l[j+1]);$('q').value=l[3];$('msg').textContent='';$('result').replaceChildren();$('next').textContent=i===4?'Take quiz →':'Next lesson →'}
+lessons.forEach((l,i)=>{let b=document.createElement('button');b.textContent=(i+1)+' · '+l[0];b.onclick=()=>show(i);$('tabs').append(b)});
+$('run').onclick=()=>{try{let out=query($('q').value);table('result',...out);let ok=JSON.stringify(out)===JSON.stringify(query(lessons[current][5]));if(ok)done.add(current);progress();$('msg').textContent=(ok?'Correct result! ':'Query ran. Compare with the task. ')+out[1].length+' row(s) returned.'}catch(e){$('result').replaceChildren();$('msg').textContent=e.message}};
+$('q').onkeydown=e=>{if(e.ctrlKey&&e.key==='Enter')$('run').click()};
+$('reset').onclick=()=>show(current);$('answer').onclick=()=>{$('q').value=lessons[current][5];$('run').click()};$('next').onclick=()=>current===4?test():show(current+1);
+const qs=[['Which expression selects every column?',['SELECT name','SELECT *','SELECT COUNT(*)'],1,'The star stands for every column.'],['Which condition selects Azure students?',["course = 'Azure'","name = 'Azure'",'course = Azure'],0,'Compare course to a quoted text value.'],['Which condition includes a score of exactly 80 and all higher scores?',['score > 80','score < 80','score >= 80'],2,'The equals sign includes the boundary.'],['Who comes first with ORDER BY score DESC?',['Abel','Liya','Maya'],1,'DESC puts the highest score first. Liya scored 96.'],['How many rows does COUNT(*) count with WHERE score >= 90?',['2','3','6'],0,'Maya and Liya both scored at least 90.']];
+function test(i=0,score=0){$('lesson').hidden=true;let el=$('quiz');el.hidden=false;el.replaceChildren();function add(tag,s){let n=document.createElement(tag);n.textContent=s;el.append(n);return n}
+if(i===5){add('h2','Your score: '+score+' / 5');add('button','Try again').onclick=()=>test();add('button','Review lessons').onclick=()=>show(0);return}
+let [prompt,opts,correct,why]=qs[i];add('h3','Question '+(i+1)+' of 5');add('h2',prompt);opts.forEach((s,j)=>add('button',s).onclick=()=>{el.querySelectorAll('button').forEach(b=>b.disabled=true);let ok=j===correct;add('p',(ok?'Correct! ':'Answer: '+opts[correct]+'. ')+why).role='status';add('button',i===4?'See score':'Next question →').onclick=()=>test(i+1,score+Number(ok))})}
+$('start').onclick=()=>{test();$('quiz').scrollIntoView()};progress();show(0)
+</script></html>
