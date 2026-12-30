@@ -233,7 +233,7 @@ My Website Articles
 
 <section id="projects">
 <h2>My AWS Projects</h2>
-My Website Articles
+<div class="grid">
 <div class="card">
 <div class="icon">🌐</div>
 <h3>Website Hosting</h3>
@@ -255,7 +255,24 @@ My Website Articles
 </div>
 </section>
 <section id="articles">
-My Website Articles
+<div class="grid">
+
+<!-- AWS Dynamic Articles -->
+<div id="aws-articles"
+style="grid-column:1/-1; width:100%;">
+
+<h2 style="color:#174a80;">
+Latest Tutorials
+</h2>
+
+<div id="aws-article-list">
+Loading articles...
+</div>
+
+</div>
+
+<style>
+#aws-article-list {
     display:grid;
     grid-template-columns:repeat(
         auto-fit,minmax(min(100%,300px),1fr)
