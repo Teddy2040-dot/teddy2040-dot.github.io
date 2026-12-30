@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student login | Teddy-Tech-Tutorials</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102649;background:#eff4fa;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 5%;background:#0a2042;color:white;gap:12px;flex-wrap:wrap}header strong{font-size:19px}header strong:before{content:"</>";color:#ffbb56;margin-right:10px}header a{color:white;font-size:14px}
+main{max-width:1020px;margin:6vh auto;padding:18px}article{background:white;border-radius:23px;overflow:hidden;box-shadow:0 18px 60px #0c2c5317}#entry{display:grid;grid-template-columns:45% 55%}[hidden]{display:none!important}
+aside{background:radial-gradient(circle at 95% 90%,#1762b8,transparent 55%),linear-gradient(130deg,#091e40,#103776);color:white;display:flex;flex-direction:column;justify-content:center}
+aside,section,#desk{padding:clamp(24px,4vw,52px)}small{font-weight:750;letter-spacing:2px;color:#ffbd58}h1,h2{line-height:1.15;letter-spacing:-1px;margin:14px 0}h1{font-size:clamp(32px,4vw,48px)}h2{font-size:30px}aside p{color:#daeaff}svg{width:100%;max-width:290px;align-self:center}
+label{display:block;margin:15px 0 5px;font-weight:600;font-size:14px}input,button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #b8c6da;background:white;color:inherit;width:100%}button{cursor:pointer;font-weight:650}button:hover{background:#edf4ff}button:disabled{opacity:.6;cursor:wait}.primary{background:#1457c6;color:white;border:none;margin:18px 0 12px}.primary:hover{background:#103f95}.link{color:#114ea9;border:none;font-size:14px;width:auto;padding:7px 0}a{color:#1051b4}#note{text-align:center;color:#923311;font-weight:550;overflow-wrap:anywhere}#who{overflow-wrap:anywhere}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:16px;margin:28px 0}nav a{background:#eef5ff;padding:22px;border-radius:14px;text-decoration:none;font-weight:700;color:#143767}nav a:hover{background:#deecff}nav a:before{content:attr(data-n) "  ↗";color:#1757ac;display:block;margin-bottom:20px;font-size:14px}#out{width:auto}footer{text-align:center;color:#50627b;font-size:14px;margin-top:20px}
+@media(max-width:700px){#entry{grid-template-columns:1fr}svg,aside p{display:none}main{margin:0 auto}aside h1{margin-bottom:0}}
+</style></head>
+<body><header><strong>Teddy-Tech-Tutorials</strong><a href="./">Back to home</a></header>
+<main>
+<p id="note" role="status">Connecting to Firebase…</p>
+<noscript>Enable JavaScript to use student login.</noscript>
+<article id="entry" hidden>
+<aside><small>STUDENT PORTAL</small><h1>Learn at your<br>own pace.</h1><p>Explore six free courses in data, cloud computing, scripting and AI.</p>
+<svg viewBox="0 0 300 150" aria-hidden="true"><g fill="none" stroke="#75c5ff" stroke-width="2"><path d="M42 80H252M150 25V130M42 80L150 25 252 80 150 130Z" stroke-dasharray="5 5"/><rect x="93" y="43" width="114" height="76" rx="12" fill="#0a244f"/><path d="M129 66l-16 15 16 15m42-30 16 15-16 15" stroke-width="5"/><path d="M157 60l-14 42" stroke="#ffbd58" stroke-width="5"/><g fill="#ffbd58" stroke="none"><circle cx="42" cy="80" r="7"/><circle cx="252" cy="80" r="7"/><circle cx="150" cy="25" r="5"/><circle cx="150" cy="130" r="5"/></g></g></svg></aside>
+<section><h2 id="title">Student sign in</h2>
+<button id="switch" class="link">New here? Create an account</button>
+<form id="form"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
+<div id="pw"><label for="password">Password</label><input type="password" id="password" required autocomplete="current-password"></div>
+<button class="primary" id="submit">Sign in</button></form>
+<button id="google">Continue with Google</button>
+<button class="link" id="forgot">Forgot password?</button>
+</section></article>
+<article id="desk" hidden><h2>Course dashboard</h2><p id="who"></p><nav aria-label="Courses">
+<a data-n="01" href="sql.html">SQL Server</a>
+<a data-n="02" href="azure.html">Microsoft Azure</a>
+<a data-n="03" href="powerbi.html">Microsoft Power BI</a>
+<a data-n="04" href="powershell.html">PowerShell Scripting</a>
+<a data-n="05" href="aws.html">Amazon Web Services (AWS)</a>
+<a data-n="06" href="ai.html">Artificial Intelligence (AI)</a>
+</nav><button id="out">Sign out</button></article>
+<footer>Looking for the <a href="https://docs.google.com/forms/d/e/1FAIpQLSe7lTbGgvsQJKsaPgPleV4wZxB4OBQLPPlgBNm2qwt5psr2Cw/viewform" target="_blank" rel="noopener">student registration form</a>? Course registration and login are separate.</footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const say=text=>$('note').textContent=text;
+const firebaseConfig={
+ apiKey:"AIzaSyCAFHlQEJyzKWU1rkeBzf8gh8HbUJWrp98",
+ authDomain:"teddy-tech-tutorials.firebaseapp.com",
+ projectId:"teddy-tech-tutorials",
+ storageBucket:"teddy-tech-tutorials.firebasestorage.app",
+ messagingSenderId:"377841093939",
+ appId:"1:377841093939:web:0a2e40d8d764d2f1598246"
+};
+let mode='login';
+function show(next){
+ mode=next;
+ say('');
+ $('password').value='';
+ $('password').autocomplete=next==='create'?'new-password':'current-password';
+ $('password').disabled=$('pw').hidden=$('google').hidden=next==='reset';
+ $('forgot').hidden=next!=='login';
+ $('title').textContent={login:'Student sign in',create:'Create an account',reset:'Reset password'}[next];
+ $('switch').textContent=next==='login'?'New here? Create an account':'Back to sign in';
+ $('submit').textContent={login:'Sign in',create:'Create account',reset:'Send reset link'}[next];
+}
+async function run(action){
+ const buttons=document.querySelectorAll('button');
+ buttons.forEach(b=>b.disabled=true);
+ say('');
+ try{await action()}catch(e){
+ say(({
+ 'auth/popup-closed-by-user':'Google sign-in was canceled.',
+ 'auth/popup-blocked':'Allow pop-ups for this site and try again.',
+ 'auth/unauthorized-domain':'This domain is not authorized in Firebase.',
+ 'auth/invalid-credential':'Check your email and password or reset your password.',
+ 'auth/weak-password':'Choose a stronger password with at least six characters.',
+ 'auth/email-already-in-use':'Try signing in or resetting your password.',
+ 'auth/too-many-requests':'Too many attempts. Please try again later.',
+ 'auth/network-request-failed':'Check your internet connection and try again.'
+ })[e.code]||'Please try again. '+(e.code||'Unexpected error.'));
+ }finally{buttons.forEach(b=>b.disabled=false)}
+}
+try{
+ const base='https://www.gstatic.com/firebasejs/13.5.1/';
+ const [{initializeApp},F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]);
+ const auth=F.getAuth(initializeApp(firebaseConfig));
+ F.onAuthStateChanged(auth,user=>{
+ $('entry').hidden=!!user;
+ $('desk').hidden=!user;
+ $('who').textContent=user?'Signed in as '+(user.email||user.displayName||'Student'):'';
+ $('form').reset();
+ show('login');
+ });
+ $('switch').onclick=()=>show(mode==='login'?'create':'login');
+ $('forgot').onclick=()=>show('reset');
+ $('google').onclick=()=>run(()=>F.signInWithPopup(auth,new F.GoogleAuthProvider()));
+ $('out').onclick=()=>run(()=>F.signOut(auth));
+ $('form').onsubmit=e=>{
+ e.preventDefault();
+ const email=$('email').value.trim();
+ run(async()=>{
+ if(mode==='reset'){
+ try{await F.sendPasswordResetEmail(auth,email)}catch(err){if(err.code!=='auth/user-not-found')throw err}
+ show('login');
+ say('If an account exists, check your inbox and spam folder for a reset link.');
+ }else{
+ const method=mode==='create'?F.createUserWithEmailAndPassword:F.signInWithEmailAndPassword;
+ await method(auth,email,$('password').value);
+ }
+ });
+ };
+}catch(err){say('Firebase could not load. Check your connection and reload the page.');console.error(err)}
+</script></body></html>
