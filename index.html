@@ -116,6 +116,71 @@ Student Login</a>
    ▶ YouTube Channel
 </a>
 </nav>
+ <!-- Learning Navigation Bar -->
+<style>
+.learning-bar {
+    background: #232f3e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    border-bottom: 3px solid #ffad32;
+}
+
+.learning-bar a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.learning-bar a:hover,
+.learning-bar a:focus-visible {
+    background: #ffad32;
+    color: #102342;
+}
+
+@media (max-width: 600px) {
+    .learning-bar {
+        justify-content: flex-start;
+    }
+
+    .learning-bar a {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+}
+</style>
+
+<div class="learning-bar"
+     role="navigation"
+     aria-label="Learning Resources">
+
+    <a href="https://www.w3schools.com/sql/"
+       target="_blank" rel="noopener noreferrer">
+       SQL
+    </a>
+
+    <a href="https://learn.microsoft.com/en-us/training/azure/"
+       target="_blank" rel="noopener noreferrer">
+       AZURE
+    </a>
+
+    <a href="https://aws.amazon.com/getting-started/"
+       target="_blank" rel="noopener noreferrer">
+       AWS
+    </a>
+
+    <a href="https://www.w3schools.com/ai/"
+       target="_blank" rel="noopener noreferrer">
+       AI
+    </a>
+
+</div>
 
 <header id="home">
 <img src="ChatGPT Image Dec 28, 2026, 05_09_44 PM.png" alt="Teddy Tadesse" style="width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:center 35%;border:5px solid #ffad32;box-shadow:0 8px 25px #0005;">
